@@ -1,5 +1,6 @@
 "use server"
 
+import { auth } from "@/auth";
 import prisma from "@/lib/prisma";
 import { validation } from "@/lib/validation";
 import bcrypt from "bcryptjs";
@@ -7,7 +8,8 @@ import { revalidatePath } from "next/cache";
 
 export async function ChangeUsernameAction(formdata: FormData) {
 
-    const id = formdata.get("id")?.toString()
+    const session = await auth()
+    const id = session?.user.id
     const name = formdata.get("name")?.toString().trim()
 
     if (!id) {

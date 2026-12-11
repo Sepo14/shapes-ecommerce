@@ -10,7 +10,7 @@ export default async function RegisterUserAdmin(formData: FormData) {
 
     const session = await auth()
 
-    if (session?.user.role === "COSTUMER" || !session) {
+    if (session?.user.role === "CUSTUMER" || !session) {
         throw new Error("User unauthorized")
     }
     const name = formData.get("name")?.toString();

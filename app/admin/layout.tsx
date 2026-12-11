@@ -11,7 +11,7 @@ export default async function AdminLayout({
 
     const session = await auth()
 
-    if (session?.user.role === "COSTUMER" || !session) {
+    if (session?.user.role === "CUSTUMER" || !session) {
         return (
             redirect("/")
         )

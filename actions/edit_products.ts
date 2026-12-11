@@ -4,8 +4,15 @@ import prisma from "@/lib/prisma"
 import { NameImage } from "./name_image"
 import { Category, Tag } from "@/app/generated/prisma/enums"
 import { revalidatePath } from "next/cache"
+import { auth } from "@/auth"
 
 export default async function EditProduct(formdata: FormData) {
+
+    const session = await auth()
+
+    if (session?.user.role === "CUSTUMER" || !session) {
+        throw new Error("User unauthorized")
+    }
 
     const name = formdata.get("name")?.toString()
     const description = formdata.get("description")?.toString()
