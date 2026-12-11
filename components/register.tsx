@@ -12,14 +12,10 @@ export default function RegisterForm() {
     async function handleAction(e : FormData) {
         try{
             await RegisterUser(e)
+            toast.success("Account created, welcome!")
             router.refresh()
-            toast.success("Register successful")
         }catch(error){
-            if(error instanceof Error){
-                toast.error(error.message)
-            }else{
-                toast.error("Something Went Wrong")
-            }
+            toast.error(error instanceof Error ? error.message : "Something went wrong")
         }
     }
 

@@ -4,6 +4,7 @@ import { useActionState, useEffect } from 'react'
 import { dm_mono } from '@/lib/fonts'
 import LoginUser from '@/actions/login_user'
 import { useRouter } from 'next/navigation'
+import { toast } from 'sonner'
 
 
 
@@ -13,11 +14,14 @@ export default function LogInForm() {
     const router = useRouter()
 
     useEffect(() => {
-        if (state.success === true) {
+        if (state.success) {
+            toast.success("Welcome back")
             router.push("/")
             router.refresh()
+        } else if (state.error) {
+            toast.error(state.error)
         }
-    }, [state.success ,router])
+    }, [state, router])
 
     return (
         <>
@@ -35,7 +39,6 @@ export default function LogInForm() {
                     Login
                 </button>
             </form>
-            {state.error}
         </>
     )
 }
