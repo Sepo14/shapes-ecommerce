@@ -4,6 +4,8 @@ An online store for geometric shapes, built with Next.js, Prisma and PostgreSQL.
 
 **Demo:** [shapes-ecommerce.vercel.app](https://shapes-ecommerce.vercel.app)
 
+**Credentials** (email/password) ADMIN: admin@example.com/admin USER: customer@example.com/customer
+
 ## Tech stack
 
 - [Next.js 16](https://nextjs.org) (App Router) and React 19

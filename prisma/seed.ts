@@ -71,7 +71,7 @@ async function main() {
     where: { email: "customer@example.com" },
     update: {},
     create: {
-      name: "Cliente Demo",
+      name: "Client Demo",
       email: "customer@example.com",
       password: customerPassword,
       role: Role.CUSTOMER,
